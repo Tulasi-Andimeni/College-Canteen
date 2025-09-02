@@ -134,18 +134,14 @@
                                 <label for="password">Password</label>
                                 <div class="password-input">
                                     <input type="password" id="password" name="password" required>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('password')">
-                                        <img src="../../images/eye-off.png" alt="Toggle" id="passwordToggle">
-                                    </button>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('password', this)" aria-label="Toggle password visibility"><i class="fas fa-eye-slash"></i></button>
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label for="confirmPassword">Confirm Password</label>
                                 <div class="password-input">
                                     <input type="password" id="confirmPassword" name="confirmPassword" required>
-                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
-                                        <img src="../../images/eye-off.png" alt="Toggle" id="confirmPasswordToggle">
-                                    </button>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)" aria-label="Toggle password visibility"><i class="fas fa-eye-slash"></i></button>
                                 </div>
                             </div>
                         </div>
@@ -174,16 +170,16 @@
     </div>
 
     <script>
-        function togglePassword(fieldId) {
+        function togglePassword(fieldId, toggleButton) {
             const field = document.getElementById(fieldId);
-            const toggle = document.getElementById(fieldId + 'Toggle');
+            const icon = toggleButton.querySelector('i');
             
             if (field.type === 'password') {
                 field.type = 'text';
-                toggle.src = '../../images/eye-off.png';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
             } else {
                 field.type = 'password';
-                toggle.src = '../../images/eye-off.png';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
             }
         }
 

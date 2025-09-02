@@ -1083,6 +1083,16 @@ a:hover {
   opacity: 1;
 }
 
+.password-toggle i {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  transition: color var(--transition-fast);
+}
+
+.password-toggle:hover i {
+  color: var(--primary);
+}
+
 .checkbox-group {
   display: flex;
   align-items: flex-start;
